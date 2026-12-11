@@ -68,9 +68,16 @@ cp cfg/teacher_students.example.yaml cfg/teacher_students.yaml
 
 El nombre de cada grupo tiene que coincidir exactamente con el `group` de `teacher_schedule.yaml`. Si el archivo no existe, las hojas de asistencia salen igualmente, con filas en blanco para rellenar a mano.
 
-### Otros dispositivos
+### Otros dispositivos y diseños
 
-El script genera la versión para reMarkable 2. Como en el proyecto original, la configuración es una cadena de archivos YAML en la que el último gana; la cadena está al final de `build_teacher_planner.sh`. Para otro dispositivo se cambian los archivos `rm2.*` por los del dispositivo que corresponda dentro de `cfg/` (por ejemplo los de reMarkable con firmware DDVK). Las piezas docentes (`teacher_*.yaml`) van siempre al final.
+**La edición docente solo está probada en la reMarkable 2**, con el diseño de «meses al lateral». Es la configuración que usa `build_teacher_planner.sh`, y con la que se han generado las capturas de arriba.
+
+En la carpeta `cfg/` y en `tpls/` siguen las configuraciones y plantillas del proyecto original para otros dispositivos (Supernote A5X y A6X, Kindle Scribe, reMarkable con firmware DDVK) y el diseño alternativo «breadcrumb». Se conservan por si te sirven de punto de partida, pero **no se han probado con las piezas docentes**, y conviene saber esto antes de usarlas:
+
+- El diseño «breadcrumb» no tiene plantilla de hojas de asistencia, así que con él el planificador saldría sin esas páginas.
+- Las configuraciones de Supernote y Kindle pueden dar tamaños de página, márgenes o alturas de hora que no encajen con el horario de clases y las tablas de asistencia; habría que ajustarlos a mano.
+
+Como en el proyecto original, la configuración es una cadena de archivos YAML en la que el último gana; la cadena está al final de `build_teacher_planner.sh`. Para probar otro dispositivo se sustituyen los archivos `rm2.*` de esa cadena por los del dispositivo que corresponda, y las piezas docentes (`teacher_*.yaml`) van siempre al final.
 
 ## Proyecto original y licencia
 
